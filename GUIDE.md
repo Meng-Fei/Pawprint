@@ -45,9 +45,13 @@ The AI commits after each round, so the deck's history is the record of your rea
 
 Before the AI hands you a deck, a rule check runs. It always checks the tool itself: every number on a slide either opens its source or is marked AI, every PDF is whole, every slide draws, and labels do not collide. How the slides are written is up to you and your AI: the example switches off the stricter checks on writing (whether every symbol is defined before it is used, and whether words like “it” say what they refer to). Part 2 says how your AI can switch them on.
 
-## 5. Copyright
+## 5. Licences and copyright
 
-The engine and this guide can be shared. The papers cannot: PDFs belong to their publishers and authors, so share a deck without its `docs/` folder unless the licence allows redistribution. The example uses OpenStax, *University Physics* Volumes 3 and 1 (2016), licensed CC BY-NC-SA 4.0, free at openstax.org; the example does not ship the PDFs, each reader downloads them from OpenStax (links in `example/deck.js`).
+- The engine and the tools are under the GNU AGPL v3 or any later version (`LICENSE`): you may use and change them, and a changed version that you share, or offer to others over a network, must be shared as source under the same licence.
+- This guide and the README are under CC BY-SA 4.0.
+- The example is under CC BY-NC-SA 4.0, the licence of the OpenStax books it quotes (`example/LICENSE.md`).
+
+The decks you make are yours. The papers in them are not: PDFs belong to their publishers and authors, so share a deck without its `docs/` folder unless the licence allows redistribution. The example uses OpenStax, *University Physics* Volumes 3 and 1 (2016), licensed CC BY-NC-SA 4.0, free at openstax.org; the example does not ship the PDFs, each reader downloads them from OpenStax (links in `example/deck.js`).
 
 ---
 

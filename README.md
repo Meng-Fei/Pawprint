@@ -42,7 +42,8 @@ By hand, without an AI: follow section 6 of `GUIDE.md`.
 ## What is in the repository
 
 ```
-GUIDE.md     how it works, how to set it up, how to make a deck, the rules
+GUIDE.md     part 1 for you, part 2 for your AI: what it does, how to set it up, how to make a deck
+LICENSE      GNU AGPL v3, the licence of the engine and the tools
 engine/      the engine, shared by every deck (plain JavaScript, no build step)
 example/     a working deck: the diffraction grating, read from OpenStax University Physics
 media/       the animations on this page; media/brand/ the logo and icons
@@ -54,8 +55,12 @@ Developed by Claude Opus 5.5 and Claude Fable 5.2.
 
 The example quotes and shows pages of OpenStax, *University Physics* Volume 3 and Volume 1 (2016), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), free at [openstax.org](https://openstax.org). The PDFs are not included; each reader downloads them from OpenStax. The animations on this page show pages of those books under the same licence.
 
-The engine bundles [PDF.js](https://mozilla.github.io/pdf.js/) (Apache 2.0) and [KaTeX](https://katex.org) (MIT).
+The engine bundles [PDF.js](https://mozilla.github.io/pdf.js/) (Apache 2.0) and [KaTeX](https://katex.org) (MIT), each under its own licence.
 
-No licence has been chosen yet for the engine and the guide; ask the author before reusing them elsewhere.
+Licences:
+
+- The engine and the tools (`engine/`, `basic-words.js`, `projects.js`): Copyright (C) 2026 Meng Fei, under the [GNU Affero General Public License v3](LICENSE) or any later version. Anyone may use and change them; a changed version that is shared, or offered to others over a network, must be shared as source under the same licence.
+- This README, `GUIDE.md` and the logo in `media/brand/`: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- The example (`example/`): [CC BY-NC-SA 4.0](example/LICENSE.md), the licence of the OpenStax books it quotes.
 
 The animations are recorded in a headless Chrome by `engine/tools/record_workflow.py` (the workflow, the example's first slide) and `engine/tools/record_tour.py` (the guided tour).
