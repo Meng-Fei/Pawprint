@@ -59,7 +59,7 @@ The engine bundles [PDF.js](https://mozilla.github.io/pdf.js/) (Apache 2.0) and 
 
 Licences:
 
-- The engine and the tools (`engine/`, `basic-words.js`, `projects.js`): Copyright (C) 2026 Meng Fei, under the [GNU Affero General Public License v3](LICENSE) or any later version. Anyone may use and change them; a changed version that is shared, or offered to others over a network, must be shared as source under the same licence.
+- The engine and the tools (`engine/`, `basic-words.js`, `projects.js`): under the [GNU Affero General Public License v3](LICENSE) or any later version. Anyone may use and change them; a changed version that is shared, or offered to others over a network, must be shared as source under the same licence.
 - This README, `GUIDE.md` and the logo in `media/brand/`: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - The example (`example/`): [CC BY-NC-SA 4.0](example/LICENSE.md), the licence of the OpenStax books it quotes.
 
