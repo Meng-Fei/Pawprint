@@ -9,8 +9,6 @@
 
 Pawprint lets you read a paper with an AI and check every claim the AI makes against the original.
 
-Developed by Claude Opus 5.5.
-
 The original PDF stays on the left, complete. On the right the AI builds slides: an interactive drawing and a list of facts. Every fact taken from the paper opens the exact passage when clicked. Everything the AI worked out itself is marked **AI**.
 
 ![The workflow in five steps: the AI reads GUIDE.md, you name a paper, the AI builds slides, you check a claim against the original, you discuss and the AI revises](media/workflow.gif)
@@ -51,6 +49,8 @@ media/       the animations on this page; media/brand/ the logo and icons
 ```
 
 ## Credits and licence
+
+Developed by Claude Opus 5.5 and Claude Fable 5.2.
 
 The example quotes and shows pages of OpenStax, *University Physics* Volume 3 and Volume 1 (2016), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), free at [openstax.org](https://openstax.org). The PDFs are not included; each reader downloads them from OpenStax. The animations on this page show pages of those books under the same licence.
 
