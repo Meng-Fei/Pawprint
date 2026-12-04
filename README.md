@@ -9,6 +9,8 @@
 
 Pawprint lets you read a paper with an AI and check every claim the AI makes against the original.
 
+Developed by Claude Opus 5.5.
+
 The original PDF stays on the left, complete. On the right the AI builds slides: an interactive drawing and a list of facts. Every fact taken from the paper opens the exact passage when clicked. Everything the AI worked out itself is marked **AI**.
 
 ![The workflow in five steps: the AI reads GUIDE.md, you name a paper, the AI builds slides, you check a claim against the original, you discuss and the AI revises](media/workflow.gif)
