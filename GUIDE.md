@@ -47,8 +47,7 @@ Before the AI hands you a deck, a rule check runs. It always checks the tool its
 
 ## 5. Licences and copyright
 
-- The engine and the tools are under the GNU AGPL v3 or any later version (`LICENSE`): you may use and change them, and a changed version that you share, or offer to others over a network, must be shared as source under the same licence.
-- This guide and the README are under CC BY-SA 4.0.
+- Everything except the example (the engine, the tools, this guide and the README) is under the MIT License (`LICENSE`): use it, change it and share it freely, keeping the licence notice.
 - The example is under CC BY-NC-SA 4.0, the licence of the OpenStax books it quotes (`example/LICENSE.md`).
 
 The decks you make are yours. The papers in them are not: PDFs belong to their publishers and authors, so share a deck without its `docs/` folder unless the licence allows redistribution. The example uses OpenStax, *University Physics* Volumes 3 and 1 (2016), licensed CC BY-NC-SA 4.0, free at openstax.org; the example does not ship the PDFs, each reader downloads them from OpenStax (links in `example/deck.js`).
