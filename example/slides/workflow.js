@@ -1,4 +1,5 @@
 SLIDES.push({
+ terms:[{name:'GUIDE.md',forms:['GUIDE.md','GUIDE'],mean:'the instructions file of this tool, written for your AI to read'},{name:'PDF',forms:['PDF'],mean:'the file format of the original paper or book'}],
  title:'Workflow: reading a paper with an AI, with every claim linked to its source',
  wide:true,
  facts:[],
@@ -18,7 +19,7 @@ SLIDES.push({
   const chip=(x,y,name)=>`<rect x="${x}" y="${y}" width="${name.length*5+20}" height="15" rx="4" fill="var(--card)" stroke="var(--line)"/><path d="M${x+5} ${y+3.5}h5l2 2v6h-7z" fill="none" stroke="var(--mute)" stroke-width=".9"/><text x="${x+15}" y="${y+11}" font-size="8.5" fill="var(--mute)">${name}</text>`;
   const bub=(y,me,lines,al,extra='')=>{if(al<=0)return '';const w=226,x=me?56:30,hh=20+lines.length*14;
    return `<g opacity="${al.toFixed(2)}" transform="translate(0 ${f((1-al)*8)})"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="10" fill="${me?'var(--accent)':'var(--card)'}" fill-opacity="${me?.13:1}" stroke="${me?'var(--accent)':'var(--line)'}" stroke-opacity="${me?.45:1}"/>
-   <text x="${x+10}" y="${y+14}" font-size="8" font-weight="700" letter-spacing=".6" fill="var(--mute)">${me?'YOU':'YOUR AI'}</text>`+lines.map((l,i)=>`<text x="${x+10}" y="${y+28+i*14}" font-size="10.5" fill="currentColor">${l}</text>`).join('')+(extra?extra(x,y,w):'')+`</g>`};
+   <text x="${x+10}" y="${y+14}" font-size="8" font-weight="700" letter-spacing=".6" fill="var(--mute)" style="text-transform:uppercase">${me?'You':'Your AI'}</text>`+lines.map((l,i)=>`<text x="${x+10}" y="${y+28+i*14}" font-size="10.5" fill="currentColor">${l}</text>`).join('')+(extra?extra(x,y,w):'')+`</g>`};
   const draw=()=>{let h='';
    // the five steps: click one to jump to it
    STEPS.forEach((s,j)=>{const x=20+j*176,on=j===k,dn=j<k;
@@ -26,10 +27,10 @@ SLIDES.push({
     <circle cx="${x+22}" cy="27" r="11" fill="${on||dn?'var(--hlb)':'none'}" stroke="${on||dn?'var(--hlb)':'var(--mute)'}"/><text x="${x+22}" y="31" font-size="11" font-weight="700" text-anchor="middle" fill="${on||dn?'#000':'var(--mute)'}">${j+1}</text>
     <text x="${x+38}" y="31" font-size="10.5" font-weight="${on?700:400}" fill="currentColor">${s.t}</text>${on?`<rect x="${x+12}" y="42" width="${f(144*cl(p))}" height="2.5" rx="1.2" fill="var(--hlb)"/>`:''}</g>`});
    // left: the conversation
-   h+=`<rect x="20" y="62" width="272" height="404" rx="12" fill="var(--bg)" stroke="var(--line)"/><text x="34" y="81" font-size="8.5" font-weight="700" letter-spacing=".6" fill="var(--mute)">CHAT WITH YOUR AI</text><text x="140" y="81" font-size="8.5" fill="var(--mute)">e.g. the Claude app</text>`;
+   h+=`<rect x="20" y="62" width="272" height="404" rx="12" fill="var(--bg)" stroke="var(--line)"/><text x="34" y="81" font-size="8.5" font-weight="700" letter-spacing=".6" fill="var(--mute)" style="text-transform:uppercase">Chat with your AI</text><text x="140" y="81" font-size="8.5" fill="var(--mute)">e.g. the Claude app</text>`;
    h+=bub(92,1,['Read GUIDE.md and set this','up on my computer.'],a(0,.05,.2),(x,y,w)=>chip(x+w-68,y+5,'GUIDE.md'));
    h+=bub(148,0,['Done. The page is open','in your browser.'],a(0,.5,.65));
-   h+=bub(204,1,['Let us study this paper.'],a(1,.05,.2),(x,y,w)=>chip(x+w-73,y+5,'paper.pdf'));
+   h+=bub(204,1,['Here is a paper to study.'],a(1,.05,.2),(x,y,w)=>chip(x+w-73,y+5,'paper.pdf'));
    h+=bub(246,0,['The slides are ready. Numbered','facts open the source; my own','working is marked (AI).'],a(2,.72,.86));
    h+=bub(316,1,['This step is unclear to me.'],a(4,.46,.58),(x,y,w)=>`<rect x="${x+w-42}" y="${y+5}" width="32" height="20" rx="3" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)"/><path d="${WV.path(x+w-38,x+w-14,X=>y+15-4*Math.sin((X-x)/3.4),1)}" fill="none" stroke="var(--t-red)" stroke-width="1"/>`);
    h+=bub(358,0,['Added a slide for that step','and revised this one.'],a(4,.66,.78));
@@ -37,7 +38,7 @@ SLIDES.push({
    const wa=a(0,.55,.85);
    if(wa>0){h+=`<g opacity="${wa.toFixed(2)}" clip-path="url(#wfwin)"><rect x="308" y="62" width="672" height="404" rx="12" fill="var(--card)" stroke="var(--line)"/><path d="M308 86H980M616 86V466" stroke="var(--line)"/>
     ${[0,1,2].map(i=>`<circle cx="${324+i*13}" cy="74" r="4" fill="var(--line)"/>`).join('')}<text x="644" y="78" font-size="9.5" text-anchor="middle" fill="var(--mute)">your browser: the reading page</text>
-    <text x="334" y="100" font-size="8" font-weight="700" letter-spacing=".6" fill="var(--mute)">THE ORIGINAL PDF</text><text x="630" y="100" font-size="8" font-weight="700" letter-spacing=".6" fill="var(--mute)">SLIDES</text>`;
+    <text x="334" y="100" font-size="8" font-weight="700" letter-spacing=".6" fill="var(--mute)" style="text-transform:uppercase">The original PDF</text><text x="630" y="100" font-size="8" font-weight="700" letter-spacing=".6" fill="var(--mute)" style="text-transform:uppercase">Slides</text>`;
     // the PDF: a page of text lines; in step 4 it jumps to the cited passage (lines 27–29)
     const pa=a(1,.3,.55),N=46,sc=a(3,.38,.68)*270,yL=i=>122+i*15-sc,shown=Math.round(a(1,.4,.95)*N),ma=a(3,.66,.8),ym=yL(28);
     if(pa>0){h+=`<g opacity="${pa.toFixed(2)}" clip-path="url(#wfpdf)"><rect x="333" y="106" width="272" height="352" fill="#fff" stroke="var(--line)"/>`;

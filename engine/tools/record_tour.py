@@ -63,14 +63,20 @@ with sync_playwright() as p:
     for i, st in enumerate(steps):
         page.wait_for_function("n=>document.querySelector('#tour .tn').textContent.startsWith('Step '+n+' ')", arg=i + 1)
         marks.append((f"step {i+1}", time.time() - T0))
+        print(f"step {i+1}", st["at"], flush=True)
         last = i == len(steps) - 1
         if not st["do"]:
             pause(4.2 if not last else 3.5)               # time to read the popup
             click("#tour .tnext"); continue
         page.wait_for_selector("#tour .tgo:not([hidden])"); pause(2.4)   # the page has settled on the target; read the popup
         g = st["gesture"]
-        if g == "drag":
-            x, y = spot(st["at"] + " .kh"); glide(x, y); pause(.3); page.mouse.down()
+        if g == "hover":
+            sp = st["spot"] or [.5, .5]
+            glide(*spot(st["at"], *sp)); pause(2.6)          # rest on it: the bubble opens
+        elif g == "drag":
+            kh = page.locator(st["at"] + " .kh")              # a slider made by knobs(): grab its handle
+            x, y = spot(st["at"] + " .kh") if kh.count() else spot(st["at"], *(st["spot"] or [.5, .5]))
+            glide(x, y); pause(.3); page.mouse.down()
             for dx in (90, -60, 40):                      # there, back, and a little forward again
                 glide(pos[0] + dx, y, 1.1)
             page.mouse.up()
@@ -84,7 +90,11 @@ with sync_playwright() as p:
             click(st["at"], *sp)                           # the ring is around `at`; `hit` may be a larger group with empty space at its middle
         if st["wait"]:
             continue                                       # this step moves on by itself
-        page.wait_for_selector("#tour .tdo.done"); pause(3.2)   # look at what happened
+        try: page.wait_for_selector("#tour .tdo.done", timeout=8000)
+        except Exception:
+            page.screenshot(path=out + f"/stuck-step{i+1}.png")
+            print("stuck at", i + 1, page.evaluate("(()=>{const e=document.elementFromPoint(%f,%f);return e&&(e.tagName+'.'+(e.getAttribute('class')||'')+' in '+(e.closest('[id]')||{}).id)})()" % tuple(pos)), flush=True); raise
+        pause(3.2)   # look at what happened
         click("#tour .tnext")
 
     pause(2.5)

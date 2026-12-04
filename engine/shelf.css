@@ -1,0 +1,112 @@
+/* The shelf: a quest book that opens as a layer over the reading page. The page stays visible, only dimmed, behind it. */
+#shelfLayer{position:fixed;inset:0;z-index:200;font:14px/1.45 -apple-system,system-ui,"Segoe UI",sans-serif;color:#2a2318}
+#shelfLayer[hidden]{display:none}
+#shelfLayer *{box-sizing:border-box}
+#shelfBg{position:absolute;inset:0;background:rgba(18,22,32,.45);
+  opacity:0;transition:opacity .55s ease}
+#qbook{position:absolute;left:50%;top:50%;width:min(1240px,96vw);height:min(820px,92vh);display:flex;align-items:stretch;
+  transform:translate(-50%,-44%) scale(.93);opacity:0;will-change:transform,opacity;
+  transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s ease}
+#shelfLayer.show #shelfBg{opacity:1}
+#shelfLayer.show #qbook{transform:translate(-50%,-50%) scale(1);opacity:1}
+#shelfLayer{contain:layout paint}
+@media (prefers-reduced-motion:reduce){#shelfBg,#qbook{transition:none}}
+
+/* tabs */
+#qtabs{width:168px;flex:none;display:flex;flex-direction:column;gap:7px;padding:16px 0 16px 4px;z-index:2;overflow-y:auto;scrollbar-width:none}
+#qtabs::-webkit-scrollbar{display:none}
+#qtabs .brand{color:#fff;font-family:"Songti SC","STSong",Georgia,serif;font-size:17px;letter-spacing:.6px;color:#f3e6c4;padding:2px 12px 10px 14px;
+  text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.qtab{display:flex;align-items:center;gap:9px;padding:10px 9px 10px 11px;margin-left:10px;border-radius:12px 0 0 12px;cursor:pointer;user-select:none;
+  background:linear-gradient(135deg,#2d3345 0%,#232838 100%);color:#c7c1b2;border:1px solid #454c63;border-right:0;
+  box-shadow:-4px 4px 12px rgba(10,14,22,.32);transition:margin .2s,background .2s,color .2s}
+.qtab:hover{margin-left:5px;background:linear-gradient(135deg,#384057 0%,#2d3448 100%);color:#f3ead5}
+.qtab.on{margin-left:0;margin-right:-2px;background:linear-gradient(90deg,#fffdf7 0%,#fbf6ea 100%);color:#3a2f1d;border:1.5px solid #d4af63;border-right:0;
+  box-shadow:-6px 6px 18px rgba(18,14,8,.28);font-weight:700}
+.qico{width:28px;height:28px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.qtab.on .qico{background:#fef3c7;border-color:#d97706;color:#b45309;box-shadow:0 0 10px rgba(217,119,6,.25)}
+.qico svg{width:16px;height:16px;display:block}
+.qtxt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.qnow{font-style:normal;font-size:9.5px;font-weight:700;color:#fff;background:#c9973f;border-radius:4px;padding:0 4px;margin-left:3px;vertical-align:1px}
+.qtt{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qct{font-size:10.5px;opacity:.75;margin-top:3px;white-space:nowrap}
+
+/* the open book */
+.qbody{flex:1;min-width:0;display:flex;flex-direction:column;background:#fbf7ee;border:1.5px solid #d4af63;border-radius:14px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(12,14,22,.5),inset 0 0 0 4px #f5ecd8,inset 0 0 0 5px #e4d4b0}
+.qhd{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1.5px solid #e2d4b5;background:linear-gradient(180deg,#f7efe0 0%,#efe3ca 100%);flex-wrap:wrap}
+.qhd h1{margin:0;font:700 18px "Songti SC","STSong",Georgia,serif;color:#3b2f1e}
+.qpill{font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:99px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+.qpill:empty{display:none}
+#qfind{flex:1;min-width:160px;max-width:300px;margin-left:auto;font:inherit;font-size:13px;padding:5px 11px;border:1px solid #cfbda0;border-radius:8px;background:#fffdf9;color:#2c2418}
+#qfind:focus{outline:none;border-color:#c5963e;box-shadow:0 0 0 2px rgba(197,150,62,.2)}
+.qgo{font-weight:700;font-size:13px;text-decoration:none;color:#fffdf7;background:linear-gradient(180deg,#c9973f,#a87a2a);border:1px solid #8f6620;border-radius:99px;padding:5px 14px;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(120,80,20,.3)}
+.qx0{flex:none;cursor:pointer;font-size:15px;color:#7a684b;border:1px solid #d8c8a8;background:#fbf7ee;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center}
+.qx0:hover{background:#efe2c6;color:#3b2f1e}
+.qgo:hover{background:linear-gradient(180deg,#d6a54b,#b4852f)}
+.qpages{flex:1;display:grid;grid-template-columns:minmax(420px,2.4fr) minmax(250px,1fr);min-height:0}
+#qlist{position:relative}
+.qpage{overflow:auto;padding:10px 20px 22px}
+.qpage + .qpage{border-left:2px solid #e2d4b5;background:linear-gradient(90deg,#f2e7cf 0,#fbf7ee 16px)}
+.qpage h5{margin:14px 0 6px;font-size:12px;color:#786547;letter-spacing:.4px;border-bottom:1px dashed #e5dac2;padding-bottom:3px}
+.qmute{color:#85765c;font-size:12.5px;margin:4px 0}
+.qerr{color:#b3261e}
+
+/* outline rows: part, chapter, slide — like markdown headings */
+.qrow,.qlast{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:#2a2318;border-radius:8px;border:1px solid transparent;padding:4px 9px;margin:1px 0}
+.qrow:hover,.qlast:hover{background:#f1e6cc;border-color:#dcc69c}
+.qrow[hidden]{display:none}
+.qrow .qn,.qlast .qn{flex:none;font-family:"Songti SC",Georgia,serif;color:#9a6b1f;font-weight:700;min-width:30px}
+.qrow .qx,.qlast .qx{flex:1;min-width:0}
+.qrow .qr,.qlast .qr{flex:none;font-size:11px;color:#9a8a6c;white-space:nowrap}
+.qrow.h1{margin-top:14px;padding-top:6px;font:700 16px "Songti SC","STSong",Georgia,serif;color:#3b2f1e;border-bottom:1.5px solid #e2d4b5;border-radius:8px 8px 0 0}
+.qrow.h1 .qn{font-size:16px}
+.qrow.h2{margin-top:6px;padding-left:20px;font-weight:650;font-size:13.8px}
+.qrow.h2 .qn{font-size:12.5px}
+.qrow.h3{padding-left:44px;font-size:12.6px;color:#4a3f2c}
+.qrow.h3 .qx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}  /* at most two lines; whole lines are cut, so a formula is never cut in half */
+.qrow.h3 .qn{font-family:inherit;font-weight:500;color:#a8977a;font-size:11.5px;min-width:24px;text-align:right}
+.qrow.here{background:#fdf0cc;border-color:#e6c77d}
+.qhere{flex:none;font-size:10.5px;font-weight:700;color:#fff;background:#c9973f;border-radius:5px;padding:0 6px}
+.qrow .katex,.qlast .katex{font-size:1em}
+
+/* slide cards: the main drawing above the number and title */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px;margin:6px 0 10px 20px}
+.qrow.qcard{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;margin:0;border:1px solid #e2d4b5;border-radius:9px;background:#fffdf8;overflow:hidden;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.qrow.qcard:hover{background:#fffdf8;border-color:#c9a860;transform:translateY(-2px);box-shadow:0 6px 16px rgba(120,90,30,.18)}
+.qpic{display:block;height:136px;background:#fff;border-bottom:1px solid #eee3cc;padding:5px}
+.qpic img{display:block;width:100%;height:100%;object-fit:contain}
+.qpic.none{display:none}
+.qrow.qcard[hidden]{display:none}
+.qcap{display:flex;gap:6px;align-items:baseline;padding:5px 8px 7px;font-size:12px;line-height:1.3;color:#3d3322}
+.qcap .qn{flex:none;font-weight:700;color:#9a6b1f;font-size:11.5px}
+.qcap .qx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.qpic.none + .qcap .qx{-webkit-line-clamp:6}
+.qrow.qcard.here{border:2px solid #c9973f;background:#fdf6e3;box-shadow:0 0 0 3px rgba(201,151,63,.22)}
+.qcard .qhere{position:absolute;top:6px;right:6px}
+
+/* the right page */
+.qhead{font:600 15px/1.4 "Songti SC","STSong",Georgia,serif;color:#3b2f1e;margin:6px 0 2px}
+.qlast{background:#fdf6e3;border-color:#e6d3a6}
+.qdocs{list-style:none;margin:0;padding:0}
+.qdocs li{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:6px 8px;border-bottom:1px dashed #e5dac2;font-size:12.5px}
+.qdocs li b{color:#2a2318}
+.qdocs li>span{grid-column:1;color:#6e5f45;font-size:11.8px}
+.qdocs li i{grid-column:2;grid-row:1;font-style:normal;color:#9a8a6c;font-size:11px}
+.qdocs li.main{background:#fdf6e3;border-radius:6px}
+.qtag{font-size:10px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #f59e0b;border-radius:5px;padding:0 5px;margin-left:4px}
+.qfoot{margin-top:16px}
+
+@media (max-width:760px){
+  #qbook{left:16px;right:16px;top:12px;bottom:12px;width:auto;height:auto;flex-direction:column;transform:translateY(12px)}
+  #shelfLayer.show #qbook{transform:none}
+  #qtabs{width:auto;flex-direction:row;overflow-x:auto;padding:0 0 0 0}
+  #qtabs .brand{display:none}
+  .qtab{margin:0;border-radius:12px 12px 0 0;border-right:1px solid #454c63}
+  .qtab:hover,.qtab.on{margin:0}
+  .qpages{grid-template-columns:1fr}
+  .qpage + .qpage{border-left:0;border-top:2px solid #e2d4b5}
+}

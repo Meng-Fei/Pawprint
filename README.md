@@ -5,7 +5,9 @@
 
 # Pawprint: source-linked reading slides
 
-Read a paper with an AI, and keep every claim tied to the passage it comes from.
+**Every claim leaves a pawprint: follow it back to the passage in the original it came from.**
+
+Pawprint lets you read a paper with an AI and check every claim the AI makes against the original.
 
 The original PDF stays on the left, complete. On the right the AI builds slides: an interactive drawing and a list of facts. Every fact taken from the paper opens the exact passage when clicked. Everything the AI worked out itself is marked **AI**.
 
@@ -15,25 +17,23 @@ The original PDF stays on the left, complete. On the right the AI builds slides:
 
 ![Clicking a numbered fact lights up the fact, its part of the drawing, and the passage in the PDF](media/click-a-fact.gif)
 
-## A fact with two sources opens both, each as the whole document
+## Drawings are computed; a set-up can be a 3D model
 
-![A fact that rests on two passages opens two books side by side; each can be scrolled](media/two-sources.gif)
+![Dragging turns a 3D bench with a laser, a plate with slits and a screen; a slider changes the slit spacing, and the bench and the drawings below follow](media/3d-bench.gif)
 
-## Drawings are computed from the formulas
+## More in the guided tour
 
-![Dragging a slider changes the number of slits and the drawing follows](media/drawing.gif)
+These are two moments from the example's guided tour. The rest is best tried yourself: download the repository and take the tour on the example page (about three minutes). It also shows a fact that rests on two books, opened side by side; processes that play one step per click; a bubble that defines any symbol you point at; pictures of other slides that open them, with a way back; the contents; and the shelf of sources.
 
 ## Try it
 
 1. Download this repository.
 2. Give [`GUIDE.md`](GUIDE.md) to your AI assistant and ask it to set the tool up. It will download the two example textbooks from OpenStax, start a local web server and open the example page.
-3. The example page offers a two-minute guided tour. The animations above are that tour.
+3. The example page offers a three-minute guided tour. The animations above are moments from that tour.
 
 To read a paper of your own, name the paper to your AI. `GUIDE.md` tells it how to make a deck.
 
-The name: every fact leaves a pawprint that leads back to where it came from.
-
-By hand, without an AI: follow section 3 of `GUIDE.md`.
+By hand, without an AI: follow section 6 of `GUIDE.md`.
 
 ## What is in the repository
 

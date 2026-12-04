@@ -5,6 +5,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
 header{padding:10px 20px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header .home{cursor:pointer;font:600 13px system-ui,sans-serif;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:2px 9px;background:var(--card)}
+header .home:hover{border-color:var(--accent)}
 header b{font-size:15px}.src{color:var(--mute);font-size:13px}
 .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer;font:13px system-ui,sans-serif}
 .btn:disabled{opacity:.4;cursor:default}
@@ -21,7 +23,8 @@ main{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);height:
 .pane{flex:1 1 0;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .phead{font-size:12px;color:var(--mute);padding:3px 10px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
 .phead b{color:var(--ink)}
-.phead .btn{margin-left:auto;padding:0 8px;font-size:12px}
+.phead .btn{padding:0 8px;font-size:12px}
+.phead .pzoom{margin-left:auto;display:flex;gap:4px}
 .pbody{flex:1 1 0;min-height:0;overflow:auto;position:relative}
 .pane .pstage{border:0}
 /* document shelf: unused documents wait at the top as small thumbnails */
@@ -56,6 +59,23 @@ main{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);height:
 .slide{scroll-margin-top:52px;container-type:inline-size;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;
   display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:2.6cqw 3.2cqw 1.6cqw;gap:1.4cqw;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .slide h2{margin:0;font:700 3.3cqw/1.2 Georgia,serif;border-bottom:.25cqw solid var(--line);padding-bottom:1cqw}
+/* Message of this slide: a button under the title; hover shows the message as a bubble over the slide (layout unchanged);
+   the pin (html.proppin) shows it in place on every slide */
+.shead{position:relative}
+.shead:has(.propw:hover),.shead:has(.propw:focus-within){z-index:30}  /* above the drawing only while the bubble is open: otherwise the title would cover the sticky slide bar */
+.propw{position:relative;display:inline-block;margin-top:.5cqw}
+.propbtn{font:600 1.5cqw/1 system-ui,sans-serif;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.4cqw 1cqw;cursor:pointer}
+.propw:hover .propbtn,.propbtn:focus-visible{border-color:var(--accent)}
+.sprop{display:none;position:absolute;top:100%;left:0;width:min(70cqw,92cqw);margin-top:.4cqw;padding:.65cqw 1.1cqw .65cqw 3.6cqw;border-left:.38cqw solid var(--accent);
+  background:color-mix(in srgb,var(--accent) 6%,var(--card));border-radius:0 6px 6px 0;font:500 1.82cqw/1.42 system-ui,sans-serif;color:var(--ink);box-shadow:0 6px 22px rgba(0,0,0,.18)}
+.propw::after{content:"";position:absolute;left:0;right:0;top:100%;height:.6cqw}  /* bridge, so the mouse can move from the button onto the bubble */
+.propw:hover .sprop,.propw:focus-within .sprop{display:block}
+.sprop .pin{position:absolute;top:.75cqw;left:.8cqw;width:2.2cqw;height:2.2cqw;border:0;padding:0;cursor:pointer;background:var(--mute);opacity:.7;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 1.5h6l-1 1v4.2l2.5 2.6v1.2H8.6V15L8 15.8 7.4 15v-4.5H3.5V9.3L6 6.7V2.5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 1.5h6l-1 1v4.2l2.5 2.6v1.2H8.6V15L8 15.8 7.4 15v-4.5H3.5V9.3L6 6.7V2.5z'/%3E%3C/svg%3E") center/contain no-repeat}
+.sprop .pin:hover{opacity:1;background:var(--accent)}
+html.proppin .propw{display:block}
+html.proppin .propbtn{display:none}
+html.proppin .sprop{display:block;position:static;width:auto;margin-top:0;box-shadow:none}
+html.proppin .sprop .pin{opacity:1;background:var(--accent);transform:rotate(-30deg)}
 .sbody{display:grid;grid-template-columns:1.35fr 1fr;gap:2.4cqw;min-height:0}
 .slide.wide .sbody{grid-template-columns:1fr}  /* long horizontal drawings: facts go underneath, in two columns */
 .slide.wide ol.facts{display:grid;grid-template-columns:1fr 1fr;column-gap:2.4cqw}
@@ -82,6 +102,7 @@ ol.facts li.grp:hover{background:none}
 .n.nai{background:none;border:1px solid var(--mute);color:var(--mute);font-size:1cqw;border-radius:.6cqw}
 .n{display:inline-block;width:2.2cqw;height:2.2cqw;line-height:2.2cqw;border-radius:50%;background:var(--hlb);color:#000;font-weight:700;font-size:1.3cqw;text-align:center}
 .pg{color:var(--mute);font-size:1.25cqw;white-space:nowrap}
+.pgorig{color:var(--mute);font-size:1.25cqw}.pgorig>span{white-space:nowrap}  /* original-notation notes ("Vasić 2025: p_j → 𝐩_j"): each note stays whole, the line breaks between notes */
 .ai{color:var(--mute);font-size:1.25cqw}
 .sfoot{font-size:1.25cqw;color:var(--mute)}
 svg .ref{cursor:pointer}
@@ -93,7 +114,7 @@ svg .ref:hover text{text-decoration:underline}
 .slerr pre{margin:.8cqw 0 0;white-space:pre-wrap;font:1.4cqw/1.4 ui-monospace,monospace;color:var(--ink)}
 /* guided tour (tour.js): four shades leave the target lit and clickable; the popup points at it.
    Information step: yellow ring. Action step: green ring, a green arrow bouncing towards the target, a green "do this" line in the popup. */
-#tour{position:fixed;inset:0;z-index:50;pointer-events:none;--go:#12a150}
+#tour{position:fixed;inset:0;z-index:250;pointer-events:none;--go:#12a150}
 #tour[hidden]{display:none}
 .tshade{position:fixed;background:rgba(10,14,22,.55);pointer-events:auto}
 .tring{position:fixed;border:2px solid var(--hlb);border-radius:8px;box-shadow:0 0 0 4px rgba(224,168,0,.28);pointer-events:none}
@@ -137,6 +158,13 @@ svg .ref:hover text{text-decoration:underline}
 @media (min-width:901px){body{position:fixed;inset:0;display:flex;flex-direction:column}main{flex:1 1 0;min-height:0;height:auto}}
 .nopdf{position:sticky;top:8px;z-index:5;margin:12px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--t-red);background:var(--card);border-radius:6px;font-size:14px;line-height:1.5}.nopdf a,.nopdf code{word-break:break-all}
 #tour .tshade{transition:opacity .25s}#tour.lit .tshade{opacity:0}
+/* moving to the next step: ring, shade, popup and the green tag glide instead of jumping; the popup's text fades in */
+#tour.glide .tring,#tour.glide .tshade,#tour.glide .tpop,#tour.glide .tgo{transition:left .55s cubic-bezier(.4,0,.2,1),top .55s cubic-bezier(.4,0,.2,1),width .55s cubic-bezier(.4,0,.2,1),height .55s cubic-bezier(.4,0,.2,1),opacity .25s}
+#tour .tpop.swap .tn,#tour .tpop.swap .tt,#tour .tpop.swap .tdo{animation:tswap .45s ease}
+@keyframes tswap{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* Next counts down: a bar fills along its bottom edge */
+.tnext{position:relative;overflow:hidden;min-width:96px}
+.tcd{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p,0) * 100%);background:currentColor;opacity:.75;pointer-events:none}
 /* scroll step: a mouse with a moving wheel and arrows above and below */
 .tscr{position:fixed;width:26px;height:42px;margin:-21px 0 0 -13px;border:3px solid var(--go);border-radius:14px;background:#fff;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .tscr[hidden]{display:none}
@@ -147,3 +175,90 @@ svg .ref:hover text{text-decoration:underline}
 @keyframes tscu{0%,100%{transform:translateY(5px) rotate(-135deg);opacity:.35}50%{transform:translateY(-4px) rotate(-135deg);opacity:1}}
 @keyframes tscd{0%,100%{transform:translateY(-5px) rotate(45deg);opacity:.35}50%{transform:translateY(4px) rotate(45deg);opacity:1}}
 .slide svg{-webkit-user-select:none;user-select:none}  /* dragging a slider must not select the labels */
+/* 3D drawings turn off pointer events so a drag rotates the view; labels that cite a source must still be clickable */
+svg .ref{pointer-events:auto;cursor:pointer}
+
+/* outline bubble (top-right of the slide bar): part / chapter / slide, styled like markdown h1 / h2 / h3 */
+.toc{margin-left:auto;position:relative;align-self:stretch;display:flex;align-items:center}
+.toc-t{font-size:12.5px;color:var(--mute);padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:default;user-select:none}
+.toc.open .toc-t{color:var(--ink);border-color:var(--mute)}
+.toc-b{position:absolute;top:100%;right:0;width:min(520px,80vw);padding:8px 0 8px;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:20;
+  opacity:0;visibility:hidden;transform:translateY(-4px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
+.toc-b::before{content:'';position:absolute;top:-6px;right:28px;width:10px;height:10px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.toc.open .toc-b{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .18s ease,transform .18s ease,visibility 0s}
+.toc-l{height:auto;overflow:auto;overscroll-behavior:contain;position:relative;padding:0 8px}
+.toc-r{display:flex;gap:8px;align-items:baseline;border-radius:6px;cursor:pointer;line-height:1.35}
+.toc-r:hover{background:var(--hl)}
+.toc-r.h1{font-size:15px;font-weight:700;color:var(--ink);padding:9px 10px 5px;margin-top:8px;border-top:1px solid var(--line);border-radius:0}
+.toc-r.h1:first-child{margin-top:0;border-top:0}
+.toc-r.h2{font-size:13.5px;font-weight:600;color:var(--ink);padding:5px 10px 3px 26px}
+.toc-r.h3{font-size:12.5px;font-weight:400;color:var(--mute);padding:2px 10px 2px 52px}
+.toc-r.h3 .toc-x{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-r.h1 .toc-n{min-width:1.2em}.toc-r.h2 .toc-n{min-width:2.2em;color:var(--mute);font-weight:500}.toc-r.h3 .toc-n{display:none}
+.toc-r.cur.h1,.toc-r.cur.h2{color:var(--accent)}
+.toc-r.on{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink);font-weight:600}
+.toc-x{flex:1;min-width:0}.toc-x .katex{font-size:1em}
+.toc-p{color:var(--mute);font-size:11.5px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* slides opened through a link (#id,id…): outlined, with a "new" tag on the bar */
+.slide.fresh{outline:2.5px solid var(--accent);outline-offset:3px}
+.bar:has(+ .slide.fresh)::after{content:'new';margin-left:8px;padding:0 6px;border-radius:4px;background:var(--accent);color:#fff;font-size:11px;font-weight:600}
+.bar{scroll-margin-top:44px}
+
+/* thumbnails (D.thumb). Hover: the frame lifts a little and glows in its own colour (no wiggle). Open / back: the slide column scrolls there quickly (engine.js);
+   the slide's frame then lights up for a moment. */
+svg .thumb{transform-box:fill-box;transform-origin:50% 50%;transition:transform .4s ease,filter .4s ease}
+svg .thumb:hover{transform:translateY(-2.5px) scale(1.03);filter:drop-shadow(0 0 3px var(--tc)) drop-shadow(0 0 8px var(--tc))}
+svg .thumb.thumbback{animation:thumbback 2.4s ease}
+@keyframes thumbback{0%,60%{filter:drop-shadow(0 0 3px var(--tc)) drop-shadow(0 0 11px var(--tc));transform:scale(1.035)}100%{filter:none;transform:none}}
+.slide.arrive{animation:arrive 1.6s ease}
+@keyframes arrive{0%,35%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+#sback,#sfwd{margin-left:10px;padding:3px 12px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:700 12px/1.6 system-ui,sans-serif;cursor:pointer;box-shadow:0 0 0 0 var(--accent);animation:sbackin 1.6s ease}
+#sback[hidden],#sfwd[hidden]{display:none}
+#sfwd{margin-left:6px;background:var(--card);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);animation:none}
+#sback:hover,#sfwd:hover{filter:brightness(1.12)}
+@keyframes sbackin{0%{transform:scale(.6);opacity:0}30%{transform:scale(1.14);opacity:1;box-shadow:0 0 0 0 var(--accent)}60%{transform:none;box-shadow:0 0 0 9px transparent}100%{transform:none;box-shadow:0 0 0 0 transparent}}
+/* ?shot=<slide id> (boot.js): one slide alone, full height, for a screenshot tool */
+html.shot header,html.shot #left,html.shot #right>.nav,html.shot .bar,html.shot .toc{display:none}
+html.shot main{display:block;height:auto}
+html.shot #right{overflow:visible}
+html.shotpic .shead,html.shotpic .propw,html.shotpic ol.facts,html.shotpic .sfoot,html.shotpic .knobs{display:none!important}  /* the drawing alone, for cross-reading cards */
+
+/* cross-reading references: dashed cards in drawings (D.xref), links in text (xr()), and the layer
+   that shows the other reading over this page. Hover: the same lift and glow as a thumbnail. */
+svg .xref{transform-box:fill-box;transform-origin:50% 50%;transition:transform .4s ease,filter .4s ease}
+svg .xref:hover{transform:translateY(-2.5px) scale(1.03);filter:drop-shadow(0 0 3px var(--tc)) drop-shadow(0 0 8px var(--tc))}
+a.xrl{color:var(--accent);text-decoration:none;border-bottom:1px dashed currentColor;cursor:pointer}  /* may wrap: a long target title must not widen the slide */
+a.xrl:hover{border-bottom-style:solid}
+#xlayer{position:fixed;inset:0;z-index:50;background:var(--bg,#fff);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
+#xlayer.open{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease,visibility 0s}
+#xlayer .xbar{display:flex;align-items:center;gap:12px;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--card);font-size:13px}
+#xlayer .xwhere{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xlayer .xtab{color:var(--mute);font-size:12.5px;text-decoration:none}
+#xlayer .xframe{flex:1;border:0;width:100%}
+html.xopen{overflow:hidden}
+
+/* definitions: registered symbols and terms carry no mark at all; the pointer turns into a
+   question mark over them, and after 0.3 s a bubble says what it is and where it is defined. */
+[data-sym],[data-term]{pointer-events:auto;cursor:default;transition:text-shadow .2s ease,transform .2s ease}   /* labels in drawings sit in pointer-events:none boxes; the marked words take the pointer back; the pointer stays an arrow */
+.defbub{position:fixed;z-index:60;max-width:340px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);
+  box-shadow:0 6px 22px rgba(0,0,0,.16);font-size:13px;line-height:1.45;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease,visibility 0s .25s}
+.defbub.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
+.defbub .defhead{font-size:15px;margin-bottom:2px}
+.defbub .deforig,.defbub .defmech{color:var(--mute);font-size:12.5px}
+.defbub .defwhere{margin-top:5px}
+.defbub a.defgo{color:var(--accent);text-decoration:none}
+.defbub a.defgo:hover{text-decoration:underline}
+.defbub a.xrl{white-space:normal}
+/* hover: the word or symbol lifts a little and casts a soft shadow, nothing else changes (yellow background was the previous version, commit e6a93e69) */
+span[data-sym],span[data-term]{display:inline-block}
+span[data-sym]:hover,span[data-term]:hover{transform:translateY(-1px);text-shadow:0 1.5px 2px rgba(0,0,0,.28),0 0 7px rgba(43,95,217,.35)}
+tspan[data-term]:hover{text-shadow:0 1.5px 2px rgba(0,0,0,.28),0 0 7px rgba(43,95,217,.35)}
+
+/* referring words marked in the source: a dotted underline shows that hovering draws a line to what they mean */
+.pr[data-to]{text-decoration:underline dotted #e8590c;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;pointer-events:auto}
+.prx{color:var(--mute)}
+
+/* a slide far from the screen keeps its height but leaves the layout (engine.js sleepFar) */
+.slide.asleep>*{display:none}
