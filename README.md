@@ -17,13 +17,17 @@ The original PDF stays on the left, complete. On the right the AI builds slides:
 
 ![Clicking a numbered fact lights up the fact, its part of the drawing, and the passage in the PDF](media/click-a-fact.gif)
 
-## Drawings are computed; a set-up can be a 3D model
+## Drawings are computed from the formulas
+
+![Dragging a slider changes the number of slits and the drawing follows](media/drawing.gif)
+
+## A set-up can be a 3D model
 
 ![Dragging turns a 3D bench with a laser, a plate with slits and a screen; a slider changes the slit spacing, and the bench and the drawings below follow](media/3d-bench.gif)
 
 ## More in the guided tour
 
-These are two moments from the example's guided tour. The rest is best tried yourself: download the repository and take the tour on the example page (about three minutes). It also shows a fact that rests on two books, opened side by side; processes that play one step per click; a bubble that defines any symbol you point at; pictures of other slides that open them, with a way back; the contents; and the shelf of sources.
+These are moments from the example's guided tour. The rest is best tried yourself: download the repository and take the tour on the example page (about three minutes). It also shows a fact that rests on two books, opened side by side; processes that play one step per click; a bubble that defines any symbol you point at; pictures of other slides that open them, with a way back; the contents; and the shelf of sources.
 
 ## Try it
 
